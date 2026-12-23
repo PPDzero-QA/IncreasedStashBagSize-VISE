@@ -1,4 +1,5 @@
 # Increased Stash Bag Size — VISE edition
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/8bb8f408-f1c3-467d-87bd-ac8ea033b693" />
 
 **English** | [Русский](README.ru.md)
 
