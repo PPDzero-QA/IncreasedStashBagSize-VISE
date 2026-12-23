@@ -1,0 +1,46 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get VISE SDK headers
+        run: git clone --depth 1 https://github.com/letilav0/VISE "${{ runner.temp }}\VISE"
+        shell: pwsh
+
+      - name: Build
+        shell: cmd
+        env:
+          NO_PAUSE: '1'
+        run: build.bat "${{ runner.temp }}\VISE\sdk\include"
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item bin\IncreasedStashBagSize.asi dist\00_IncreasedStashBagSize.asi
+          Copy-Item README.md, README.ru.md, LICENSE dist\
+          Compress-Archive -Path dist\* -DestinationPath IncreasedStashBagSize-VISE.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IncreasedStashBagSize-VISE
+          path: dist/
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: IncreasedStashBagSize-VISE.zip
