@@ -1,0 +1,8 @@
+build/
+bin/
+*.obj
+*.lib
+*.exp
+*.pdb
+.vs/
+.DS_Store
